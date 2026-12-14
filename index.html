@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Favourite Boy ♡</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Georgia,serif;
+ background:linear-gradient(135deg,#ffe3ed,#fff5f8,#fce1ed);
+ color:#754454;text-align:center;
+ overflow-x:hidden;
+}
+header{padding:65px 18px 35px}
+h1{font-size:clamp(38px,9vw,65px);margin:10px;color:#bd6485}
+h2{color:#bd6485}
+p{line-height:1.85}
+.small{letter-spacing:3px;font-size:12px}
+.hero{max-width:650px;margin:auto;padding:15px}
+button{
+ border:0;background:#d783a1;color:white;
+ padding:13px 23px;border-radius:30px;
+ font-size:15px;cursor:pointer;margin:8px;
+ box-shadow:0 5px 15px #d783a155;
+}
+section{padding:35px 18px}
+.card{
+ max-width:650px;margin:18px auto;padding:25px;
+ background:#ffffffb8;border:1px solid #fff;
+ border-radius:23px;box-shadow:0 8px 25px #bd648522;
+}
+.letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;max-width:700px;margin:auto}
+.envelope{background:#fff8fb;padding:22px 10px;border-radius:18px;cursor:pointer;border:1px solid #f3c8d8;transition:.2s}
+.envelope:hover{transform:translateY(-5px)}
+#popup{
+ display:none;position:fixed;inset:0;background:#542c3c99;
+ align-items:center;justify-content:center;padding:18px;z-index:10;
+}
+.popupcard{
+ background:#fff7fa;border-radius:23px;padding:25px;
+ width:100%;max-width:600px;max-height:85vh;overflow:auto;
+ text-align:left;white-space:pre-line;line-height:1.9;
+}
+.close{float:right;background:#bd6485}
+.heart{position:fixed;pointer-events:none;animation:float 7s linear infinite;opacity:.55}
+@keyframes float{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-10vh) rotate(360deg)}}
+footer{padding:35px;color:#a45c78}
+</style>
+</head>
+<body>
+
+<header>
+<div class="small">A LITTLE CORNER OF THE INTERNET</div>
+<h1>My Favourite Boy ♡</h1>
+<p class="hero">For the boy who makes my ordinary days feel a little more magical. This tiny world is just for you, Baccha. 🌷</p>
+<button onclick="document.getElementById('letters').scrollIntoView({behavior:'smooth'})">Open your little surprises 💌</button>
+</header>
+
+<section>
+<div class="card">
+<h2>Hiiiii, Betuuu! 🧸</h2>
+<p>If you're reading this, just know that somebody somewhere is thinking about you, missing you, and wishing she could steal a little more of your time.</p>
+<p>This website is a tiny reminder that distance doesn't make you any less special. Aap mere favourite person ho. Always. ♡</p>
+</div>
+</section>
+
+<section id="letters">
+<h2>Open when... 💌</h2>
+<p>Seven little letters for seven different moods.</p>
+<div class="letters" id="letterButtons"></div>
+</section>
+
+<section>
+<div class="card">
+<h2>Our little corner of memories 📸</h2>
+<p>One day, we'll fill this space with our favourite pictures, silly screenshots, random moments and memories that we'll keep talking about.</p>
+<p>Until then, imagine a scrapbook full of us. ♡</p>
+</div>
+<div class="card">
+<h2>Things I want to do with you 🌷</h2>
+<p>♡ Go on the cutest little dates.</p>
+<p>♡ Take silly pictures together.</p>
+<p>♡ Eat something while stealing bites from each other's plates.</p>
+<p>♡ Watch movies and fall asleep during them.</p>
+<p>♡ Make countless ordinary days special.</p>
+</div>
+</section>
+
+<section>
+<div class="card">
+<h2>A tiny reminder for you 🌙</h2>
+<p>You don't have to have everything figured out. You can take your time, rest when you need to, and talk about whatever is on your mind. You deserve patience, kindness and happiness too.</p>
+</div>
+</section>
+
+<section>
+<div class="card">
+<h2>One last thing... 💗</h2>
+<p>Thank you for being my favourite boy. I hope this little website makes you feel even a fraction of the happiness you bring into my life.</p>
+<p>Distance is just a part of our story, not the whole story.</p>
+<h2>Lots of love, your girl ♡</h2>
+</div>
+</section>
+
+<footer>Made with endless love, just for you. ♡</footer>
+
+<div id="popup">
+<div class="popupcard">
+<button class="close" onclick="closeLetter()">Close ×</button>
+<h2 id="letterTitle"></h2>
+<div id="letterText"></div>
+<p style="text-align:center;color:#bd6485">A little love, just for you. ♡</p>
+</div>
+</div>
+
+<script>
+const letters=[
+["When you miss me 🥺",`Mere pyaare Baccha, agar Aap mujhe miss kar rahe ho na, toh pehle ek baat yaad rakhiye: main bhi Aapko utna hi miss karti hoon. Kabhi kabhi mann karta hai ki bas phone ki screen ke uss paar se nikal kar Aapke paas aa jaun. Aapke saath baithun, aapki baatein sunun aur bina kisi reason ke aapko pareshaan karun. I wish I could give you the longest hug right now.
+
+Long distance mein sabse mushkil baat yahi hai ki jab kisi ki zaroorat hoti hai, toh hum bas messages aur calls tak limited reh jaate hain. Lekin iska matlab yeh bilkul nahi ki Aap mere paas nahi ho. Aap meri daily life ka itna pyaara hissa ban chuke ho ki chhoti chhoti cheezon mein bhi Aap yaad aate ho.
+
+Ab ek virtual hug accept kijiye, Betu. Aur haan, mujhe miss karna allowed hai, lekin udaas rehna compulsory nahi. Aapki favourite girl Aapko bahut saara pyaar bhej rahi hai. Muaah! ♡`],
+
+["When you're overthinking 🧸",`Mere Betuuu, pehle toh ek minute ke liye apne thoughts ko side mein rakhiye aur meri baat suniye. Aapko har cheez ka answer abhi isi waqt nahi dhoondhna hai. Har situation ko baar baar analyse karna zaroori nahi hota. Kabhi kabhi bas khud ko thoda time dena bhi enough hota hai.
+
+Aapko mere saamne perfect banne ki koi zaroorat nahi hai. Aap confused ho sakte ho, tired ho sakte ho, kabhi kabhi bina reason ke low feel kar sakte ho. Main chahti hoon ki Aap apni feelings mujhse share kar pao, bina yeh soche ki main kya sochungi.
+
+Aur suno, ek difficult day ka matlab difficult life nahi hota. Aap jitna khud ko underestimate karte ho na, utna bhi mat kiya kijiye. Aap important ho, Aapki feelings important hain aur Aapko bhi utni hi care milni chahiye jitni Aap doosron ko dete ho.
+
+Ab thoda paani pee lijiye, deep breath lijiye aur apne aap ko thoda pyaar dijiye. Meri taraf se extra pampering reserved hai. I love you, Baccha. ♡`],
+
+["When you feel low 🌷",`Hiii mere chhote se Betu. Aaj agar din achha nahi gaya, agar kuch plan ke according nahi hua, ya Aap bas tired feel kar rahe ho, toh please khud par itna pressure mat daaliye. Har din productive, happy aur perfect hona zaroori nahi hai.
+
+Kabhi kabhi life mein aise days aate hain jab bas thoda rest karne ka mann karta hai. And that's okay. Aapko apni worth prove karne ke liye har waqt kuch achieve karte rehne ki zaroorat nahi hai. Aap sirf apne hone se bhi special ho.
+
+I wish main iss waqt Aapke paas hoti, aapki favourite snacks laati, aapki boring si baatein bhi sunti aur beech beech mein aapko tang karti. Phir bolti, chaliye janaab, ab thoda smile bhi kar dijiye.
+
+Please remember that I am proud of your efforts, even the little ones that nobody notices. Aaj bas apna khayal rakhiye. Aapko sab kuch akele handle nahi karna. I am always ready to listen. Sending you the softest virtual hug. ♡`],
+
+["When you need a smile 🎀",`Oyyyy mere cute se Baccha! Kya hua? Smile kahan gayi aapki? Excuse me, kisne permission di Aapko itna serious rehne ki? Jaldi se ek cute si smile dijiye, warna main apni saari silly harkatein shuru kar dungi.
+
+Aapko pata hai, Aap kabhi kabhi kitne adorable lagte ho? Especially jab Aap apni chhoti chhoti baatein share karte ho. Aur jab Aap mujhe attention dete ho na, toh meri khushi ka koi level hi nahi rehta. Haan haan, main thodi demanding hoon, toh kya hua? Favourite girl hoon aapki!
+
+Mujhe Aapke saath random conversations karna, chhoti chhoti baaton par hasna aur bina matlab ke aapko tease karna bahut pasand hai. Aap mere liye sirf special moments nahi, balki ordinary moments ko bhi special bana dete ho.
+
+Ab smile kijiye, mere pyaare Betu. Aur agar smile aa gayi hai toh ek screenshot bhejna banta hai. I want proof! Muaahhh! ♡`],
+
+["When you can't sleep 🌙",`Mere sleepy se Baccha, agar Aaj neend nahi aa rahi toh thoda relax kijiye. Phone ko kuch der ke liye side mein rakh dijiye, comfortable ho jaiye aur apne mind ko rest karne dijiye. Aaj ke saare pending thoughts kal bhi wahin milenge, unhe abhi solve karna zaroori nahi hai.
+
+I wish main Aapko goodnight kehne ke liye paas hoti. Shayad thodi der baatein karti, Aapko tang karti aur phir bolti ki ab bas, so jaiye janaab. Aapki neend bhi important hai aur aapka health bhi.
+
+Please apne aap ko itna exhaust mat kiya kijiye. Aapko rest deserve karne ke liye kuch extra karne ki zaroorat nahi hai. Bas aankhein band kijiye aur kal ke liye thodi energy save kijiye.
+
+Goodnight, my favourite boy. I hope Aapko peaceful sleep aaye aur kal ka din aapke liye thoda aur pyaara ho. Sweet dreams, Betu. Aapko bahut saara pyaar. ♡`],
+
+["When you need love 💗",`Mere favourite boy, agar kabhi Aapko doubt ho ki Aap kitne special ho, toh please yeh letter dobara padh lena. Aapko mera pyaar earn karne ke liye har waqt funny, happy, strong ya perfect banne ki zaroorat nahi hai.
+
+Mujhe Aapke saath woh normal days bhi pasand hain jab hum bas random baatein karte hain. Mujhe Aapki silly side bhi pasand hai aur woh side bhi jo kabhi kabhi overthink karti hai. Aapki har feeling ko space milni chahiye.
+
+Main chahti hoon ki Aap mere saath comfortable feel karo. Aap apni khushi share karo, apni worries share karo aur kabhi kabhi bina kisi explanation ke bas baat kar lo. Relationships mein sirf happy moments hi nahi, understanding aur patience bhi important hote hain.
+
+Aur haan, aaj ki extra pampering quota bhi Aapke naam. Aap bahut pyaare ho, bahut special ho aur meri life mein aapki apni ek jagah hai. I hope Aap kabhi yeh bhoolo nahi. I love you, Betu. ♡`],
+
+["My favourite boy, forever ♡",`Dear Baccha,
+
+I don't think I can ever explain properly how special Aap mere liye ho. Kabhi kabhi ek simple sa message bhi mera poora mood achha kar deta hai, aur Aapki ek chhoti si baat mere din ka favourite part ban jaati hai.
+
+I know long distance is not always easy. Kabhi schedules match nahi hote, kabhi time kam milta hai aur kabhi bas mann karta hai ki kaash hum ek hi jagah hote. Lekin mujhe lagta hai ki pyaar sirf paas rehne ka naam nahi, balki ek doosre ko samajhne, respect karne aur consistently care karne ka naam bhi hai.
+
+Main chahti hoon hum saath mein bahut saari memories banayein. Cute dates, silly photographs, random adventures, endless conversations aur woh chhoti chhoti cheezein jo baad mein humari favourite stories ban jayengi.
+
+Aap mere favourite boy ho, not because everything is always perfect, but because what we share is meaningful to me. I hope hum hamesha ek doosre ko sunte rahein, samajhte rahein aur grow karte rahein.
+
+Thank you for being a part of my world. Please apna khayal rakha kijiye, mere Betu. You deserve so much happiness.
+
+With all my love,
+Your girl ♡`]
+];
+
+const container=document.getElementById("letterButtons");
+letters.forEach((letter,i)=>{
+ const b=document.createElement("div");
+ b.className="envelope";
+ b.innerHTML="💌<br><br>"+letter[0];
+ b.onclick=()=>openLetter(i);
+ container.appendChild(b);
+});
+function openLetter(i){
+ document.getElementById("letterTitle").innerText=letters[i][0];
+ document.getElementById("letterText").innerText=letters[i][1];
+ document.getElementById("popup").style.display="flex";
+}
+function closeLetter(){
+ document.getElementById("popup").style.display="none";
+}
+for(let i=0;i<12;i++){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="♡";
+ h.style.left=Math.random()*100+"%";
+ h.style.animationDelay=Math.random()*7+"s";
+ h.style.fontSize=(15+Math.random()*20)+"px";
+ document.body.appendChild(h);
+}
+</script>
+</body>
+</html>
